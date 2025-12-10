@@ -10,6 +10,7 @@ import StudentPortal from "@/pages/student-portal";
 import VideoPlayer from "@/pages/video-player";
 import Login from "@/pages/login";
 import QuickTips from "@/pages/quick-tips";
+import ApplyInternship from "@/pages/apply-internship";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -17,6 +18,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/login" component={Login} />
+      <Route path="/apply-internship" component={ApplyInternship} />
       <Route path="/programs" component={Programs} />
       <Route path="/intern-jobs" component={InternJobs} />
       <Route path="/student-portal" component={StudentPortal} />
