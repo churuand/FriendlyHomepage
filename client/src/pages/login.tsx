@@ -25,6 +25,8 @@ export default function Login() {
     state: "",
     companyName: "",
     explorationGoal: "",
+    role: "",
+    customCountry: "",
   });
 
   const handleInputChange = (field: string, value: string) => {
@@ -303,6 +305,62 @@ export default function Login() {
                         onChange={(e) => handleInputChange("companyName", e.target.value)}
                       />
                     </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="role">Role / Position <span className="text-gray-400 font-normal">(Optional)</span></Label>
+                      <Input 
+                        id="role" 
+                        placeholder="e.g. HR Manager" 
+                        className="h-12 bg-gray-50 border-gray-200"
+                        value={formData.role}
+                        onChange={(e) => handleInputChange("role", e.target.value)}
+                      />
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                            <Label htmlFor="empCountry">Country</Label>
+                            <Select onValueChange={(val) => handleInputChange("country", val)} value={formData.country}>
+                                <SelectTrigger className="h-12 bg-gray-50 border-gray-200">
+                                    <SelectValue placeholder="Select" />
+                                </SelectTrigger>
+                                <SelectContent className="max-h-[200px]">
+                                    <SelectItem value="au">Australia</SelectItem>
+                                    <SelectItem value="vn">Vietnam</SelectItem>
+                                    <SelectItem value="in">India</SelectItem>
+                                    <SelectItem value="cn">China</SelectItem>
+                                    <SelectItem value="kr">South Korea</SelectItem>
+                                    <SelectItem value="jp">Japan</SelectItem>
+                                    <SelectItem value="ph">Philippines</SelectItem>
+                                    <SelectItem value="np">Nepal</SelectItem>
+                                    <SelectItem value="id">Indonesia</SelectItem>
+                                    <SelectItem value="us">The United States</SelectItem>
+                                    <SelectItem value="uk">United Kingdom</SelectItem>
+                                    <SelectItem value="other">Other</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+                         <div className="space-y-2">
+                            <Label htmlFor="empState">State <span className="text-gray-400 font-normal">(Optional)</span></Label>
+                            <Input 
+                                id="empState" 
+                                placeholder="e.g. Victoria" 
+                                className="h-12 bg-gray-50 border-gray-200"
+                                value={formData.state}
+                                onChange={(e) => handleInputChange("state", e.target.value)}
+                            />
+                        </div>
+                    </div>
+                    {formData.country === "other" && (
+                        <div className="space-y-2">
+                            <Label htmlFor="customCountry">Please specify country</Label>
+                             <Input 
+                                id="customCountry" 
+                                placeholder="Enter your country" 
+                                className="h-12 bg-gray-50 border-gray-200"
+                                value={formData.customCountry}
+                                onChange={(e) => handleInputChange("customCountry", e.target.value)}
+                            />
+                        </div>
+                    )}
                     <div className="space-y-2">
                       <Label htmlFor="explore">What do you want to explore?</Label>
                       <Select onValueChange={(val) => handleInputChange("explorationGoal", val)} value={formData.explorationGoal}>
