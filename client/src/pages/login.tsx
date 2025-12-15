@@ -359,32 +359,72 @@ export default function Login() {
                           <SelectTrigger className="h-12 bg-gray-50 border-gray-200">
                             <SelectValue placeholder="Select" />
                           </SelectTrigger>
-                          <SelectContent>
+                          <SelectContent className="max-h-[200px]">
                             <SelectItem value="au">Australia</SelectItem>
-                            <SelectItem value="nz">New Zealand</SelectItem>
+                            <SelectItem value="vn">Vietnam</SelectItem>
+                            <SelectItem value="in">India</SelectItem>
+                            <SelectItem value="cn">China</SelectItem>
+                            <SelectItem value="kr">South Korea</SelectItem>
+                            <SelectItem value="jp">Japan</SelectItem>
+                            <SelectItem value="ph">Philippines</SelectItem>
+                            <SelectItem value="np">Nepal</SelectItem>
+                            <SelectItem value="id">Indonesia</SelectItem>
+                            <SelectItem value="us">
+                              The United States
+                            </SelectItem>
+                            <SelectItem value="uk">United Kingdom</SelectItem>
                             <SelectItem value="other">Other</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
                     </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="state">State</Label>
-                      <Select
-                        onValueChange={(val) => handleInputChange("state", val)}
-                        value={formData.state}
-                      >
-                        <SelectTrigger className="h-12 bg-gray-50 border-gray-200">
-                          <SelectValue placeholder="Select State" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="nsw">New South Wales</SelectItem>
-                          <SelectItem value="vic">Victoria</SelectItem>
-                          <SelectItem value="qld">Queensland</SelectItem>
-                          <SelectItem value="wa">Western Australia</SelectItem>
-                          <SelectItem value="sa">South Australia</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
+                    {formData.country === "au" && (
+                      <div className="space-y-2">
+                        <Label htmlFor="state">State</Label>
+                        <Select
+                          onValueChange={(val) =>
+                            handleInputChange("state", val)
+                          }
+                          value={formData.state}
+                        >
+                          <SelectTrigger className="h-12 bg-gray-50 border-gray-200">
+                            <SelectValue placeholder="Select State" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="nsw">
+                              New South Wales
+                            </SelectItem>
+                            <SelectItem value="vic">Victoria</SelectItem>
+                            <SelectItem value="qld">Queensland</SelectItem>
+                            <SelectItem value="sa">South Australia</SelectItem>
+                            <SelectItem value="wa">Western Australia</SelectItem>
+                            <SelectItem value="tas">Tasmania</SelectItem>
+                            <SelectItem value="act">
+                              Australian Capital Territory
+                            </SelectItem>
+                            <SelectItem value="nt">
+                              Northern Territory
+                            </SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    )}
+                    {formData.country === "other" && (
+                      <div className="space-y-2">
+                        <Label htmlFor="customCountry">
+                          Please specify country
+                        </Label>
+                        <Input
+                          id="customCountry"
+                          placeholder="Enter your country"
+                          className="h-12 bg-gray-50 border-gray-200"
+                          value={formData.customCountry}
+                          onChange={(e) =>
+                            handleInputChange("customCountry", e.target.value)
+                          }
+                        />
+                      </div>
+                    )}
                   </>
                 )}
 
@@ -538,33 +578,118 @@ export default function Login() {
                 )}
 
                 {userType === "visitor" && (
-                  <div className="space-y-2">
-                    <Label htmlFor="explore">
-                      What do you want to explore?
-                    </Label>
-                    <Select
-                      onValueChange={(val) =>
-                        handleInputChange("explorationGoal", val)
-                      }
-                      value={formData.explorationGoal}
-                    >
-                      <SelectTrigger className="h-12 bg-gray-50 border-gray-200">
-                        <SelectValue placeholder="Select option" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="internships">
-                          Finding internships
-                        </SelectItem>
-                        <SelectItem value="learning">
-                          Learning about Australia
-                        </SelectItem>
-                        <SelectItem value="advice">Career advice</SelectItem>
-                        <SelectItem value="content">
-                          Exploring content
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
+                  <>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="country">Country</Label>
+                        <Select
+                          onValueChange={(val) =>
+                            handleInputChange("country", val)
+                          }
+                          value={formData.country}
+                        >
+                          <SelectTrigger className="h-12 bg-gray-50 border-gray-200">
+                            <SelectValue placeholder="Select" />
+                          </SelectTrigger>
+                          <SelectContent className="max-h-[200px]">
+                            <SelectItem value="au">Australia</SelectItem>
+                            <SelectItem value="vn">Vietnam</SelectItem>
+                            <SelectItem value="in">India</SelectItem>
+                            <SelectItem value="cn">China</SelectItem>
+                            <SelectItem value="kr">South Korea</SelectItem>
+                            <SelectItem value="jp">Japan</SelectItem>
+                            <SelectItem value="ph">Philippines</SelectItem>
+                            <SelectItem value="np">Nepal</SelectItem>
+                            <SelectItem value="id">Indonesia</SelectItem>
+                            <SelectItem value="us">
+                              The United States
+                            </SelectItem>
+                            <SelectItem value="uk">United Kingdom</SelectItem>
+                            <SelectItem value="other">Other</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      {formData.country === "au" && (
+                        <div className="space-y-2">
+                          <Label htmlFor="state">
+                            State{" "}
+                            <span className="text-gray-400 font-normal">
+                              (Optional)
+                            </span>
+                          </Label>
+                          <Select
+                            onValueChange={(val) =>
+                              handleInputChange("state", val)
+                            }
+                            value={formData.state}
+                          >
+                            <SelectTrigger className="h-12 bg-gray-50 border-gray-200">
+                              <SelectValue placeholder="Select State" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="nsw">
+                                New South Wales
+                              </SelectItem>
+                              <SelectItem value="vic">Victoria</SelectItem>
+                              <SelectItem value="qld">Queensland</SelectItem>
+                              <SelectItem value="sa">South Australia</SelectItem>
+                              <SelectItem value="wa">Western Australia</SelectItem>
+                              <SelectItem value="tas">Tasmania</SelectItem>
+                              <SelectItem value="act">
+                                Australian Capital Territory
+                              </SelectItem>
+                              <SelectItem value="nt">
+                                Northern Territory
+                              </SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      )}
+                    </div>
+                    {formData.country === "other" && (
+                      <div className="space-y-2">
+                        <Label htmlFor="customCountry">
+                          Please specify country
+                        </Label>
+                        <Input
+                          id="customCountry"
+                          placeholder="Enter your country"
+                          className="h-12 bg-gray-50 border-gray-200"
+                          value={formData.customCountry}
+                          onChange={(e) =>
+                            handleInputChange("customCountry", e.target.value)
+                          }
+                        />
+                      </div>
+                    )}
+                    <div className="space-y-2">
+                      <Label htmlFor="explore">
+                        What do you want to explore?
+                      </Label>
+                      <Select
+                        onValueChange={(val) =>
+                          handleInputChange("explorationGoal", val)
+                        }
+                        value={formData.explorationGoal}
+                      >
+                        <SelectTrigger className="h-12 bg-gray-50 border-gray-200">
+                          <SelectValue placeholder="Select option" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="internships">
+                            Finding internships
+                          </SelectItem>
+                          <SelectItem value="learning">
+                            Learning about Australia
+                          </SelectItem>
+                          <SelectItem value="advice">Career advice</SelectItem>
+                          <SelectItem value="content">
+                            Exploring content
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </>
                 )}
 
                 {/* CV Upload for everyone or specific roles (Student/Visitor usually) */}
