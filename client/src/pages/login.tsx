@@ -607,7 +607,8 @@ export default function Login() {
             onClick={handleNext}
             className="ml-auto rounded-full bg-primary hover:bg-primary/90 text-white px-8 h-12 shadow-lg shadow-primary/20"
             disabled={
-              (step === 1 && (!formData.fullName || !formData.email)) ||
+              (step === 1 &&
+                (!formData.firstName || !formData.lastName || !formData.email)) ||
               (step === 2 && !userType)
             }
           >
