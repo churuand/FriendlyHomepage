@@ -765,7 +765,7 @@ export default function Login() {
               (step === 2 && !userType)
             }
           >
-            {step === 3 ? "Complete Setup" : "Next Step"}
+            {step === 3 ? "Let's join!" : "Next Step"}
             {step !== 3 && <ChevronRight className="w-4 h-4 ml-2" />}
           </Button>
         </CardFooter>
