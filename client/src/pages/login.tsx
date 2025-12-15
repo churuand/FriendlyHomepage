@@ -127,21 +127,6 @@ export default function Login() {
                     onChange={(e) => handleInputChange("email", e.target.value)}
                   />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="nationality">Country of Origin / Nationality <span className="text-gray-400 font-normal">(Optional)</span></Label>
-                  <Select onValueChange={(val) => handleInputChange("nationality", val)} value={formData.nationality}>
-                    <SelectTrigger className="h-12 bg-gray-50 border-gray-200">
-                      <SelectValue placeholder="Select country" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="au">Australia</SelectItem>
-                      <SelectItem value="vn">Vietnam</SelectItem>
-                      <SelectItem value="cn">China</SelectItem>
-                      <SelectItem value="in">India</SelectItem>
-                      <SelectItem value="other">Other</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
               </motion.div>
             )}
 
