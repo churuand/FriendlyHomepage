@@ -317,15 +317,27 @@ export default function Login() {
                   <>
                     <div className="space-y-2">
                       <Label htmlFor="degree">Degree / Major</Label>
-                      <Input
-                        id="degree"
-                        placeholder="e.g. Bachelor of Computer Science"
-                        className="h-12 bg-gray-50 border-gray-200"
-                        value={formData.degree}
-                        onChange={(e) =>
-                          handleInputChange("degree", e.target.value)
+                      <Select
+                        onValueChange={(val) =>
+                          handleInputChange("degree", val)
                         }
-                      />
+                        value={formData.degree}
+                      >
+                        <SelectTrigger className="h-12 bg-gray-50 border-gray-200">
+                          <SelectValue placeholder="Select Degree / Major" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="high_school">High school</SelectItem>
+                          <SelectItem value="foundation">
+                            Foundation course
+                          </SelectItem>
+                          <SelectItem value="college">College</SelectItem>
+                          <SelectItem value="english">English</SelectItem>
+                          <SelectItem value="university">University</SelectItem>
+                          <SelectItem value="master">Master</SelectItem>
+                          <SelectItem value="phd">PhD</SelectItem>
+                        </SelectContent>
+                      </Select>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
@@ -464,6 +476,22 @@ export default function Login() {
                         }
                       />
                     </div>
+{/* 
+
+                    <div className="space-y-2">
+                      <Label htmlFor="country">Country</Label>
+                      <Select
+                        onValueChange={(val) =>
+                          handleInputChange("country", val)
+                        }
+                        value={formData.country}
+                      >
+                        <SelectTrigger className="h-12 bg-gray-50 border-gray-200">
+                          <SelectValue placeholder="Select" />
+ */}
+
+
+                    
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label htmlFor="empCountry">Country</Label>
