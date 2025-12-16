@@ -6,6 +6,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
 import Programs from "@/pages/programs";
 import InternJobs from "@/pages/intern-jobs";
+import JobDetails from "@/pages/job-details";
+import PostJob from "@/pages/post-job";
 import StudentPortal from "@/pages/student-portal";
 import VideoPlayer from "@/pages/video-player";
 import Login from "@/pages/login";
@@ -21,6 +23,8 @@ function Router() {
       <Route path="/apply-internship" component={ApplyInternship} />
       <Route path="/programs" component={Programs} />
       <Route path="/intern-jobs" component={InternJobs} />
+      <Route path="/jobs/:id" component={JobDetails} />
+      <Route path="/employer/post-job" component={PostJob} />
       <Route path="/student-portal" component={StudentPortal} />
       <Route path="/video/:id" component={VideoPlayer} />
       <Route path="/quick-tips/:id" component={QuickTips} />

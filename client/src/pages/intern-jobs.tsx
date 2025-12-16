@@ -148,7 +148,7 @@ export default function InternJobs() {
             <Link href="/intern-jobs">
               <a className="text-primary font-semibold">Find a job</a>
             </Link>
-            <Link href="#">
+            <Link href="/employer/post-job">
               <a className="hover:text-primary transition-colors">
                 Post a job (Employers)
               </a>
@@ -443,7 +443,9 @@ export default function InternJobs() {
                                  <Button variant="ghost" size="sm" className="text-gray-500">
                                      Save
                                  </Button>
-                                 <Button size="sm">View Details</Button>
+                                 <Link href={`/jobs/${job.id}`}>
+                                    <Button size="sm">View Details</Button>
+                                 </Link>
                              </div>
                           </div>
                         </div>
@@ -452,9 +454,11 @@ export default function InternJobs() {
                            <div className="text-xs text-gray-400 font-medium bg-gray-50 px-2 py-1 rounded">
                                {job.category}
                            </div>
-                           <Button className="w-full bg-primary hover:bg-primary/90">
-                               View Details
-                           </Button>
+                           <Link href={`/jobs/${job.id}`}>
+                             <Button className="w-full bg-primary hover:bg-primary/90">
+                                 View Details
+                             </Button>
+                           </Link>
                         </div>
                       </div>
                     </CardContent>
