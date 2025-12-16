@@ -1,0 +1,103 @@
+Design a responsive job board web page for ATP Global where three user types interact: students, employers, and ATP staff (admins). let’s call it Job Post in the menu navigation). Re design it into a modern, professional, student friendly job marketplace.
+Overall goals
+•	Students can search and apply for:
+•	Internships
+•	Casual/part time jobs (kitchen hand, cook, waiter, barista, retail, etc.) in Australia
+•	Employers can register and post jobs.
+•	ATP staff can review and approve employer job posts before they go live.
+Layout & navigation
+•	Top navigation bar with ATP branding and logo, and clear links:
+•	“Find a job”
+•	“Post a job (Employers)”
+•	“Login / Sign up”
+•	Main hero section:
+•	Headline: “Student jobs & internships in Australia”
+•	Sub text: “Find internships and casual roles, or post jobs to hire students.”
+•	Central search bar with:
+•	Keyword input (job title, company, skills)
+•	Location dropdown (e.g. Australia, then major cities like Melbourne, Sydney, Brisbane)
+•	Job type filter (Internship, Casual, Part time, Full time)
+•	“Search” button
+Student job search UI
+•	Below the hero, two column layout (desktop):
+•	Left column: filter panel
+•	Right column: job results list
+•	Filters in the left column:
+•	Job type: toggle chips → “All / Internship / Casual & Part time / Graduate”
+•	Category: Data & Tech, Marketing, Hospitality, Retail, Admin, Other
+•	Location: Country → State → City, focused on Australia
+•	Work arrangement: On site, Hybrid, Remote
+•	Posted date: Last 24 hours, 7 days, 30 days
+•	Paid / Unpaid, salary range slider or basic ranges
+•	Job cards in the right column:
+•	Job title and a small colored pill for job type (e.g. “Paid Internship”, “Casual – Barista”)
+•	Company name and logo
+•	Location and work arrangement
+•	1–2 line summary
+•	Key info row: hours/week, duration, salary or “Award rates”, posted date
+•	“View details” primary button and a subtle “Save” icon
+•	Infinite scroll or simple pagination at the bottom.
+Job details page layout (when user clicks a job)
+•	Clear header: Title, company, job type pill, location, apply button.
+•	Sections:
+•	“About the role” – bullet points with main responsibilities.
+•	“Requirements” – skills, year level, visa/work rights, languages.
+•	“Hours & duration” – hours/week, contract type, term dates.
+•	“Pay & benefits” – hourly rate or salary band, perks.
+•	“About the employer” – short company blurb and website link.
+•	Sticky “Apply now” button on desktop and mobile.
+•	“Report job” link in small text for trust and safety.
+Employer “Post a job” flow
+•	When user clicks “Post a job”, show an employer focused page:
+•	Short explanation of value for employers and that ATP will review posts before publishing.
+•	Two states:
+•	If not logged in: show employer sign up / login form.
+•	If logged in as employer: show “Create a job post” form.
+•	Employer job post form fields:
+•	Company info: name, website, logo upload, industry.
+•	Role info:
+•	Job title
+•	Job type (Internship, Casual, Part time, Full time)
+•	Category (Data/Tech, Hospitality, etc.)
+•	Location (country, city, remote option)
+•	Work details:
+•	Hours per week
+•	Contract length / dates
+•	On site / Hybrid / Remote
+•	Requirements:
+•	Key responsibilities (multi line)
+•	Required skills and qualifications
+•	Visa/work rights notes
+•	Compensation:
+•	Paid/Unpaid toggle
+•	Salary or hourly range input
+•	Application settings:
+•	Apply via ATP (internal application form) OR external URL
+•	Buttons: “Preview job” and “Submit for approval”
+•	After submission, show a confirmation message:
+“Thanks for posting! An ATP team member will review and approve your job before it goes live.”
+ATP staff (admin) approval concept
+(You only need to design the UI components; backend logic is not required.)
+•	Admin dashboard page (internal use, simple and clean):
+•	Tabs or filters: “Pending approval”, “Approved”, “Rejected”
+•	Table/list of job posts:
+•	Job title, employer, location, type, date submitted, status
+•	Quick actions: “View”, “Approve”, “Reject”
+•	Admin job detail view:
+•	Same layout as public job detail, plus:
+•	Status dropdown (Pending/Approved/Rejected)
+•	Internal notes text area
+•	“Approve and publish” and “Reject with reason” buttons
+Accounts & states (high level UX only)
+•	Basic states to show in the UI:
+•	Logged out visitor: can browse jobs and read details, but must sign up/log in to apply or post a job.
+•	Student logged in: can save jobs, apply, see “My applications”.
+•	Employer logged in: can post jobs, see “My job posts” with statuses (Pending, Approved, Closed).
+•	Admin logged in: sees admin dashboard and approval tools.
+Visual and interaction style
+•	Professional but friendly; use lots of white space and a clean grid.
+•	Accessible font sizes, clear contrast, and large tap targets on mobile.
+•	Re use ATP brand colors for buttons and highlights.
+•	Smooth hover states on cards and buttons.
+•	Show helpful microcopy under key fields (e.g. “Unpaid internships must follow Fair Work guidelines” or “Describe shifts, days, and roster flexibility for casual roles”).
+
