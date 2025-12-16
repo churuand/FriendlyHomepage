@@ -327,25 +327,7 @@ export default function InternJobs() {
                 </div>
               </div>
 
-               {/* Date Posted */}
-               <div className="mb-6">
-                <h4 className="text-sm font-semibold text-gray-700 mb-3">
-                  Date Posted
-                </h4>
-                <div className="space-y-2">
-                  {["Last 24 hours", "Last 7 days", "Last 30 days"].map((date) => (
-                    <div key={date} className="flex items-center space-x-2">
-                      <Checkbox id={`date-${date}`} />
-                      <label
-                        htmlFor={`date-${date}`}
-                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-600"
-                      >
-                        {date}
-                      </label>
-                    </div>
-                  ))}
-                </div>
-              </div>
+               
             </div>
           </aside>
 
