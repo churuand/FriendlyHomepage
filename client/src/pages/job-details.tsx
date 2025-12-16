@@ -12,7 +12,8 @@ import {
   Share2, 
   Flag,
   CheckCircle2,
-  Building2
+  Building2,
+  ArrowRight
 } from "lucide-react";
 
 export default function JobDetails() {
