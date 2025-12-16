@@ -45,6 +45,7 @@ const JOBS = [
     tags: ["React", "Node.js", "Cloud"],
     logo: "TN",
     color: "bg-blue-600",
+    isPartner: true,
   },
   {
     id: 2,
@@ -77,6 +78,7 @@ const JOBS = [
     tags: ["SQL", "Python", "Tableau"],
     logo: "AF",
     color: "bg-indigo-600",
+    isPartner: true,
   },
   {
     id: 4,
@@ -385,6 +387,12 @@ export default function InternJobs() {
                                 <Badge variant="secondary" className="bg-blue-50 text-blue-700 hover:bg-blue-100 border-blue-100">
                                   {job.type}
                                 </Badge>
+                                {/* ATP Partner Tag */}
+                                {job.isPartner && (
+                                  <Badge className="bg-blue-600 hover:bg-blue-700 text-white border-transparent">
+                                    ATP Partner
+                                  </Badge>
+                                )}
                               </div>
                               <div className="text-sm font-medium text-gray-600 mb-1">
                                 {job.company}
