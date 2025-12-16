@@ -269,26 +269,33 @@ export default function InternJobs() {
               {/* Category Filter */}
               <div className="mb-6">
                 <h4 className="text-sm font-semibold text-gray-700 mb-3">Category</h4>
-                <div className="space-y-2">
-                  {[
-                    "Data & Tech",
-                    "Marketing",
-                    "Hospitality",
-                    "Retail",
-                    "Admin",
-                    "Other",
-                  ].map((cat) => (
-                    <div key={cat} className="flex items-center space-x-2">
-                      <Checkbox id={`cat-${cat}`} />
-                      <label
-                        htmlFor={`cat-${cat}`}
-                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-gray-600"
-                      >
+                <Select>
+                  <SelectTrigger className="w-full bg-gray-50 border-gray-200">
+                    <SelectValue placeholder="Select Category" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {[
+                      "Business & Administration",
+                      "Finance & Accounting",
+                      "Data & Analytics",
+                      "Technology & Software",
+                      "Design & Creative",
+                      "Marketing & Communications",
+                      "Sales & Customer Success",
+                      "Healthcare & Community Services",
+                      "Engineering & Construction",
+                      "Operations & Supply Chain",
+                      "Human Resources",
+                      "Education & Research",
+                      "Retail & Hospitality",
+                      "Non-Profit & Social Impact"
+                    ].map((cat) => (
+                      <SelectItem key={cat} value={cat.toLowerCase().replace(/ /g, '-').replace(/&/g, 'and')}>
                         {cat}
-                      </label>
-                    </div>
-                  ))}
-                </div>
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               {/* Location Filter */}
