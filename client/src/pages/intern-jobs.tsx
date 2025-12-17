@@ -152,7 +152,7 @@ export default function InternJobs() {
             </Link>
             <Link href="/employer/post-job">
               <a className="hover:text-primary transition-colors">
-                Post a job (Employers)
+                Post a job
               </a>
             </Link>
           </div>
