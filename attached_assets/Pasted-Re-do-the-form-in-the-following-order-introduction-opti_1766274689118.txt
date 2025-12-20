@@ -1,0 +1,51 @@
+Re-do the form in the following order
+
+•	introduction (optional)
+•	Desired Internship position: Drop down this, have search bar when they select to quickly search their desired one. Allow multi-select up to 3, have a small notification bar letting them know that they can select up to 3. If they select other, pops up a box below for users to write down. 
+•	•  Accounting & Finance
+•	•  Administration & Office Support
+•	•  Analytics & Business Intelligence
+•	•  Architecture & Construction
+•	•  Banking & Financial Services
+•	•  Consulting & Strategy
+•	•  Customer Service & Call Centre
+•	•  Data Science & AI
+•	•  Design (Graphic / UX / UI)
+•	•  Education & Training
+•	•  Engineering (Civil / Electrical / Mechanical / Software)
+•	•  Healthcare & Medical
+•	•  Human Resources & Recruitment
+•	•  Information Technology (IT)
+•	•  Legal & Compliance
+•	•  Logistics, Supply Chain & Procurement
+•	•  Manufacturing & Operations
+•	•  Marketing, Advertising & PR
+•	•  Media, Communications & Content
+•	•  Non-Profit & Social Impact
+•	•  Product Management
+•	•  Project & Program Management
+•	•  Research & Development
+•	•  Retail & Hospitality
+•	•  Sales & Business Development
+•	•  Science & Laboratory
+•	•  Software Development
+•	•  Startups & Entrepreneurship
+•	•  Sustainability & Environmental
+•	•  Trades & Technical Services
+•	Other.
+-	Inside the internship preferences have: Preferred location (mandatory), When do you want to start (calendar) (mandatory), type of internship (mandatory) (keep as the current drop down list). 
+
+
+
+
+•	Upload Your CV here: move this option up here, with the same content as you already did. 
+•	Location: Country (mandatory), State (Mandatory), city (optional) 
+•	education: Academic year changes to “Start Year”. Chuyển school name thành University Name with placeholder: e.g. Deakin
+•	Experience: pick yes or no. If yes, then have a box to shortly describe what they have done.
+•	contact: đưa mandatory whatsapp lên đầu, bỏ zalo, dropdown add in social as optional. Whatsapp is mandatory, get rid of zalo, social media is optional. 
+•	Get rid of “Are you currently studying in Australia”
+•	What do you hope to gain from this internship: this will be optional to write. Get rid: “when are you available to start”. Keep how did you hear about ATP interns.
+•	CTA button: keep only “submit Application”
+
+Please keep the theme and colors consistent with the landing page.
+

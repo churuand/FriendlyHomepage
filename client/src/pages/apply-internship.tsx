@@ -7,14 +7,76 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
-import { Check, Plus, Trash2, Upload, Calendar as CalendarIcon, ArrowLeft } from "lucide-react";
+import { Check, Plus, Trash2, Upload, Calendar as CalendarIcon, ArrowLeft, X, ChevronsUpDown } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 import atpLogo from "@assets/image_1764912058849.png";
+
+const INTERNSHIP_POSITIONS = [
+  "Accounting & Finance",
+  "Administration & Office Support",
+  "Analytics & Business Intelligence",
+  "Architecture & Construction",
+  "Banking & Financial Services",
+  "Consulting & Strategy",
+  "Customer Service & Call Centre",
+  "Data Science & AI",
+  "Design (Graphic / UX / UI)",
+  "Education & Training",
+  "Engineering (Civil / Electrical / Mechanical / Software)",
+  "Healthcare & Medical",
+  "Human Resources & Recruitment",
+  "Information Technology (IT)",
+  "Legal & Compliance",
+  "Logistics, Supply Chain & Procurement",
+  "Manufacturing & Operations",
+  "Marketing, Advertising & PR",
+  "Media, Communications & Content",
+  "Non-Profit & Social Impact",
+  "Product Management",
+  "Project & Program Management",
+  "Research & Development",
+  "Retail & Hospitality",
+  "Sales & Business Development",
+  "Science & Laboratory",
+  "Software Development",
+  "Startups & Entrepreneurship",
+  "Sustainability & Environmental",
+  "Trades & Technical Services",
+  "Other"
+];
+
+const SOCIAL_MEDIA_OPTIONS = [
+  "LinkedIn",
+  "Facebook",
+  "Instagram",
+  "Portfolio/Website",
+  "Other"
+];
 
 export default function ApplyInternship() {
   const [location, setLocation] = useLocation();
   const [educations, setEducations] = useState([{ id: 1, school: "", major: "", year: "" }]);
-  const [experiences, setExperiences] = useState([{ id: 1, position: "", company: "", duration: "" }]);
+  const [hasExperience, setHasExperience] = useState<"yes" | "no" | null>(null);
+  
+  // Multi-select state for positions
+  const [openCombobox, setOpenCombobox] = useState(false);
+  const [selectedPositions, setSelectedPositions] = useState<string[]>([]);
+  const [otherPosition, setOtherPosition] = useState("");
+
+  const togglePosition = (currentValue: string) => {
+    if (selectedPositions.includes(currentValue)) {
+      setSelectedPositions(selectedPositions.filter((item) => item !== currentValue));
+    } else {
+      if (selectedPositions.length < 3) {
+        setSelectedPositions([...selectedPositions, currentValue]);
+      }
+    }
+  };
 
   const addEducation = () => {
     setEducations([...educations, { id: Date.now(), school: "", major: "", year: "" }]);
@@ -23,16 +85,6 @@ export default function ApplyInternship() {
   const removeEducation = (id: number) => {
     if (educations.length > 1) {
       setEducations(educations.filter(edu => edu.id !== id));
-    }
-  };
-
-  const addExperience = () => {
-    setExperiences([...experiences, { id: Date.now(), position: "", company: "", duration: "" }]);
-  };
-
-  const removeExperience = (id: number) => {
-    if (experiences.length > 1) {
-      setExperiences(experiences.filter(exp => exp.id !== id));
     }
   };
 
@@ -70,15 +122,15 @@ export default function ApplyInternship() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-8">
-            {/* Introduction Section */}
+            {/* 1. Introduction Section (Optional) */}
             <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
                 <div className="bg-primary/5 px-8 py-4 border-b border-primary/10">
-                    <h2 className="text-xl font-bold text-primary">Introduction</h2>
+                    <h2 className="text-xl font-bold text-primary">Introduction (Optional)</h2>
                 </div>
                 <CardContent className="p-8">
                     <div className="space-y-4">
                         <Label htmlFor="intro" className="text-base font-medium">
-                            Tell us about your background, your study focus, and what you're passionate about *
+                            Tell us about your background, your study focus, and what you're passionate about
                         </Label>
                         <Textarea 
                             id="intro" 
@@ -89,150 +141,123 @@ export default function ApplyInternship() {
                 </CardContent>
             </Card>
 
-            {/* Location Section */}
+            {/* 2. Desired Internship Position */}
             <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
                 <div className="bg-primary/5 px-8 py-4 border-b border-primary/10">
-                    <h2 className="text-xl font-bold text-primary">Location</h2>
+                    <h2 className="text-xl font-bold text-primary">Desired Internship Position</h2>
                 </div>
-                <CardContent className="p-8">
-                    <div className="grid md:grid-cols-3 gap-6">
-                        <div className="space-y-2">
-                            <Label htmlFor="country">Country *</Label>
-                            <Input id="country" placeholder="Vietnam" defaultValue="Vietnam" className="bg-gray-50 border-gray-200" />
+                <CardContent className="p-8 space-y-8">
+                    {/* Multi-select Position */}
+                    <div className="space-y-3">
+                        <Label className="text-base font-medium">Select up to 3 positions *</Label>
+                        
+                        <Popover open={openCombobox} onOpenChange={setOpenCombobox}>
+                          <PopoverTrigger asChild>
+                            <Button
+                              variant="outline"
+                              role="combobox"
+                              aria-expanded={openCombobox}
+                              className="w-full justify-between bg-gray-50 border-gray-200 h-12 text-base"
+                            >
+                              {selectedPositions.length > 0 
+                                ? `${selectedPositions.length} selected` 
+                                : "Search and select positions..."}
+                              <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                            </Button>
+                          </PopoverTrigger>
+                          <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0" align="start">
+                            <Command>
+                              <CommandInput placeholder="Search positions..." />
+                              <CommandList>
+                                <CommandEmpty>No position found.</CommandEmpty>
+                                <CommandGroup className="max-h-64 overflow-auto">
+                                  {INTERNSHIP_POSITIONS.map((position) => (
+                                    <CommandItem
+                                      key={position}
+                                      value={position}
+                                      onSelect={() => togglePosition(position)}
+                                      disabled={!selectedPositions.includes(position) && selectedPositions.length >= 3}
+                                    >
+                                      <Check
+                                        className={cn(
+                                          "mr-2 h-4 w-4",
+                                          selectedPositions.includes(position) ? "opacity-100" : "opacity-0"
+                                        )}
+                                      />
+                                      {position}
+                                    </CommandItem>
+                                  ))}
+                                </CommandGroup>
+                              </CommandList>
+                            </Command>
+                          </PopoverContent>
+                        </Popover>
+
+                        {/* Selected Badges */}
+                        <div className="flex flex-wrap gap-2 min-h-[2rem]">
+                          {selectedPositions.map((pos) => (
+                            <Badge key={pos} variant="secondary" className="px-3 py-1 text-sm gap-2">
+                              {pos}
+                              <X 
+                                className="w-3 h-3 cursor-pointer hover:text-red-500" 
+                                onClick={() => togglePosition(pos)}
+                              />
+                            </Badge>
+                          ))}
                         </div>
-                        <div className="space-y-2">
-                            <Label htmlFor="city">City</Label>
-                            <Input id="city" className="bg-gray-50 border-gray-200" />
-                        </div>
-                        <div className="space-y-2">
-                            <Label htmlFor="state">State / Territory</Label>
-                            <Input id="state" className="bg-gray-50 border-gray-200" />
-                        </div>
+
+                        {selectedPositions.length === 3 && (
+                          <p className="text-sm text-amber-600">
+                            You have selected the maximum of 3 positions.
+                          </p>
+                        )}
+
+                        {selectedPositions.includes("Other") && (
+                           <div className="pt-2 animate-in fade-in slide-in-from-top-2">
+                              <Label htmlFor="other-pos" className="mb-2 block">Please specify "Other"</Label>
+                              <Input 
+                                id="other-pos"
+                                value={otherPosition}
+                                onChange={(e) => setOtherPosition(e.target.value)}
+                                placeholder="Type your desired position..."
+                                className="bg-gray-50 border-gray-200"
+                              />
+                           </div>
+                        )}
                     </div>
-                </CardContent>
-            </Card>
 
-            {/* Education Background Section */}
-            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
-                <div className="bg-primary/5 px-8 py-4 border-b border-primary/10 flex justify-between items-center">
-                    <h2 className="text-xl font-bold text-primary">Education Background</h2>
-                </div>
-                <CardContent className="p-8 space-y-6">
-                    {educations.map((edu, index) => (
-                        <div key={edu.id} className="grid md:grid-cols-12 gap-4 items-end pb-6 border-b border-gray-100 last:border-0 last:pb-0">
-                            <div className="md:col-span-4 space-y-2">
-                                <Label>School Name</Label>
-                                <Input placeholder="University name" className="bg-gray-50 border-gray-200" />
-                            </div>
-                            <div className="md:col-span-4 space-y-2">
-                                <Label>Major/Field of Study</Label>
-                                <Input placeholder="e.g. Computer Science" className="bg-gray-50 border-gray-200" />
-                            </div>
-                            <div className="md:col-span-3 space-y-2">
-                                <Label>Academic Year</Label>
-                                <Input placeholder="e.g. 2018-2022" className="bg-gray-50 border-gray-200" />
-                            </div>
-                            <div className="md:col-span-1">
-                                {educations.length > 1 && (
-                                    <Button type="button" variant="ghost" size="icon" onClick={() => removeEducation(edu.id)} className="text-red-500 hover:text-red-700 hover:bg-red-50">
-                                        <Trash2 className="w-5 h-5" />
-                                    </Button>
-                                )}
-                            </div>
-                        </div>
-                    ))}
-                    <Button type="button" variant="outline" onClick={addEducation} className="mt-2 text-primary border-primary/20 hover:bg-primary/5">
-                        <Plus className="w-4 h-4 mr-2" /> Add Education
-                    </Button>
-                </CardContent>
-            </Card>
-
-            {/* Experience Section */}
-            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
-                <div className="bg-primary/5 px-8 py-4 border-b border-primary/10 flex justify-between items-center">
-                    <h2 className="text-xl font-bold text-primary">Experience</h2>
-                </div>
-                <CardContent className="p-8 space-y-6">
-                    {experiences.map((exp, index) => (
-                        <div key={exp.id} className="grid md:grid-cols-12 gap-4 items-end pb-6 border-b border-gray-100 last:border-0 last:pb-0">
-                            <div className="md:col-span-4 space-y-2">
-                                <Label>Position</Label>
-                                <Input placeholder="Job Title" className="bg-gray-50 border-gray-200" />
-                            </div>
-                            <div className="md:col-span-4 space-y-2">
-                                <Label>Company</Label>
-                                <Input placeholder="Company Name" className="bg-gray-50 border-gray-200" />
-                            </div>
-                            <div className="md:col-span-3 space-y-2">
-                                <Label>Duration/Years</Label>
-                                <Input placeholder="e.g. 6 months" className="bg-gray-50 border-gray-200" />
-                            </div>
-                            <div className="md:col-span-1">
-                                {experiences.length > 1 && (
-                                    <Button type="button" variant="ghost" size="icon" onClick={() => removeExperience(exp.id)} className="text-red-500 hover:text-red-700 hover:bg-red-50">
-                                        <Trash2 className="w-5 h-5" />
-                                    </Button>
-                                )}
-                            </div>
-                        </div>
-                    ))}
-                    <Button type="button" variant="outline" onClick={addExperience} className="mt-2 text-primary border-primary/20 hover:bg-primary/5">
-                        <Plus className="w-4 h-4 mr-2" /> Add Experience
-                    </Button>
-                </CardContent>
-            </Card>
-
-            {/* Internship Preferences Section */}
-            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
-                <div className="bg-primary/5 px-8 py-4 border-b border-primary/10">
-                    <h2 className="text-xl font-bold text-primary">Internship Preferences</h2>
-                </div>
-                <CardContent className="p-8">
-                    <div className="grid md:grid-cols-2 gap-6 mb-6">
-                        <div className="space-y-2">
-                            <Label htmlFor="role">Internship Role *</Label>
-                            <Input id="role" placeholder="e.g. Accounting" className="bg-gray-50 border-gray-200" />
-                        </div>
+                    <div className="h-px bg-gray-100 my-6" />
+                    
+                    {/* Internship Preferences Details */}
+                    <div className="grid md:grid-cols-2 gap-6">
                         <div className="space-y-2">
                             <Label htmlFor="prefLocation">Preferred Location *</Label>
-                            <Input id="prefLocation" placeholder="e.g. Melbourne" className="bg-gray-50 border-gray-200" />
-                        </div>
-                    </div>
-                    
-                    <div className="grid md:grid-cols-2 gap-6 mb-6">
-                         <div className="space-y-2">
-                            <Label>Availability From *</Label>
-                            <div className="relative">
-                                <Input placeholder="dd/mm/yyyy" className="bg-gray-50 border-gray-200 pr-10" />
-                                <CalendarIcon className="w-5 h-5 absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                            </div>
+                            <Input id="prefLocation" placeholder="e.g. Melbourne" className="bg-gray-50 border-gray-200" required />
                         </div>
                         <div className="space-y-2">
-                            <Label>Availability To *</Label>
+                            <Label>When do you want to start? *</Label>
                             <div className="relative">
-                                <Input placeholder="dd/mm/yyyy" className="bg-gray-50 border-gray-200 pr-10" />
-                                <CalendarIcon className="w-5 h-5 absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                                <Input type="date" className="bg-gray-50 border-gray-200" required />
                             </div>
                         </div>
-                    </div>
-
-                    <div className="space-y-2">
-                        <Label>Type of Internship *</Label>
-                        <Select>
-                            <SelectTrigger className="bg-gray-50 border-gray-200">
-                                <SelectValue placeholder="Select Type" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="remote">Remote</SelectItem>
-                                <SelectItem value="onsite">Onsite</SelectItem>
-                                <SelectItem value="hybrid">Hybrid</SelectItem>
-                            </SelectContent>
-                        </Select>
+                        <div className="space-y-2 md:col-span-2">
+                            <Label>Type of Internship *</Label>
+                            <Select required>
+                                <SelectTrigger className="bg-gray-50 border-gray-200">
+                                    <SelectValue placeholder="Select Type" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="remote">Remote</SelectItem>
+                                    <SelectItem value="onsite">Onsite</SelectItem>
+                                    <SelectItem value="hybrid">Hybrid</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
                     </div>
                 </CardContent>
             </Card>
 
-             {/* CV Upload Section */}
+            {/* 3. Upload CV */}
              <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
                 <div className="bg-primary/5 px-8 py-4 border-b border-primary/10">
                     <h2 className="text-xl font-bold text-primary">Upload Your CV</h2>
@@ -251,75 +276,145 @@ export default function ApplyInternship() {
                 </CardContent>
             </Card>
 
-            {/* Contact Section */}
+            {/* 4. Location */}
+            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+                <div className="bg-primary/5 px-8 py-4 border-b border-primary/10">
+                    <h2 className="text-xl font-bold text-primary">Location</h2>
+                </div>
+                <CardContent className="p-8">
+                    <div className="grid md:grid-cols-3 gap-6">
+                        <div className="space-y-2">
+                            <Label htmlFor="country">Country *</Label>
+                            <Input id="country" placeholder="e.g. Australia" className="bg-gray-50 border-gray-200" required />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="state">State *</Label>
+                            <Input id="state" placeholder="e.g. Victoria" className="bg-gray-50 border-gray-200" required />
+                        </div>
+                         <div className="space-y-2">
+                            <Label htmlFor="city">City (Optional)</Label>
+                            <Input id="city" placeholder="e.g. Melbourne" className="bg-gray-50 border-gray-200" />
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
+
+            {/* 5. Education */}
+            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+                <div className="bg-primary/5 px-8 py-4 border-b border-primary/10 flex justify-between items-center">
+                    <h2 className="text-xl font-bold text-primary">Education</h2>
+                </div>
+                <CardContent className="p-8 space-y-6">
+                    {educations.map((edu, index) => (
+                        <div key={edu.id} className="grid md:grid-cols-12 gap-4 items-end pb-6 border-b border-gray-100 last:border-0 last:pb-0">
+                            <div className="md:col-span-4 space-y-2">
+                                <Label>University Name</Label>
+                                <Input placeholder="e.g. Deakin University" className="bg-gray-50 border-gray-200" />
+                            </div>
+                            <div className="md:col-span-4 space-y-2">
+                                <Label>Major/Field of Study</Label>
+                                <Input placeholder="e.g. Computer Science" className="bg-gray-50 border-gray-200" />
+                            </div>
+                            <div className="md:col-span-3 space-y-2">
+                                <Label>Start Year</Label>
+                                <Input placeholder="e.g. 2021" className="bg-gray-50 border-gray-200" />
+                            </div>
+                            <div className="md:col-span-1">
+                                {educations.length > 1 && (
+                                    <Button type="button" variant="ghost" size="icon" onClick={() => removeEducation(edu.id)} className="text-red-500 hover:text-red-700 hover:bg-red-50">
+                                        <Trash2 className="w-5 h-5" />
+                                    </Button>
+                                )}
+                            </div>
+                        </div>
+                    ))}
+                    <Button type="button" variant="outline" onClick={addEducation} className="mt-2 text-primary border-primary/20 hover:bg-primary/5">
+                        <Plus className="w-4 h-4 mr-2" /> Add Education
+                    </Button>
+                </CardContent>
+            </Card>
+
+            {/* 6. Experience */}
+            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+                <div className="bg-primary/5 px-8 py-4 border-b border-primary/10 flex justify-between items-center">
+                    <h2 className="text-xl font-bold text-primary">Experience</h2>
+                </div>
+                <CardContent className="p-8 space-y-6">
+                    <div className="space-y-4">
+                        <Label className="text-base">Do you have previous work experience?</Label>
+                        <RadioGroup 
+                            onValueChange={(val) => setHasExperience(val as "yes" | "no")} 
+                            className="flex gap-6"
+                        >
+                            <div className="flex items-center space-x-2">
+                                <RadioGroupItem value="yes" id="exp-yes" />
+                                <Label htmlFor="exp-yes" className="font-normal cursor-pointer">Yes</Label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                                <RadioGroupItem value="no" id="exp-no" />
+                                <Label htmlFor="exp-no" className="font-normal cursor-pointer">No</Label>
+                            </div>
+                        </RadioGroup>
+                    </div>
+
+                    {hasExperience === "yes" && (
+                        <div className="animate-in fade-in slide-in-from-top-4 pt-2">
+                             <Label htmlFor="exp-desc" className="mb-2 block">Please shortly describe what you have done</Label>
+                             <Textarea 
+                                id="exp-desc"
+                                placeholder="I worked as a..." 
+                                className="min-h-[100px] bg-gray-50 border-gray-200"
+                             />
+                        </div>
+                    )}
+                </CardContent>
+            </Card>
+
+            {/* 7. Contact */}
             <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
                 <div className="bg-primary/5 px-8 py-4 border-b border-primary/10">
                     <h2 className="text-xl font-bold text-primary">Contact</h2>
                 </div>
                 <CardContent className="p-8">
                     <div className="grid md:grid-cols-2 gap-6 mb-6">
-                        <div className="space-y-2">
-                            <Label>LinkedIn</Label>
-                            <Input className="bg-gray-50 border-gray-200" />
+                         <div className="space-y-2">
+                            <Label>WhatsApp (Mandatory) *</Label>
+                            <Input placeholder="+61 ..." className="bg-gray-50 border-gray-200" required />
                         </div>
                         <div className="space-y-2">
-                            <Label>Facebook</Label>
-                            <Input className="bg-gray-50 border-gray-200" />
+                            <Label>Social Media (Optional)</Label>
+                            <div className="flex gap-2">
+                                <Select>
+                                    <SelectTrigger className="w-[140px] bg-gray-50 border-gray-200">
+                                        <SelectValue placeholder="Platform" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {SOCIAL_MEDIA_OPTIONS.map(opt => (
+                                            <SelectItem key={opt} value={opt}>{opt}</SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
+                                <Input placeholder="Link to profile" className="flex-1 bg-gray-50 border-gray-200" />
+                            </div>
                         </div>
-                    </div>
-                     <div className="grid md:grid-cols-2 gap-6 mb-6">
-                        <div className="space-y-2">
-                            <Label>Portfolio</Label>
-                            <Input className="bg-gray-50 border-gray-200" />
-                        </div>
-                        <div className="space-y-2">
-                            <Label>WhatsApp *</Label>
-                            <Input className="bg-gray-50 border-gray-200" />
-                        </div>
-                    </div>
-                     <div className="space-y-2">
-                        <Label>Zalo *</Label>
-                        <Input className="bg-gray-50 border-gray-200" />
                     </div>
                 </CardContent>
             </Card>
 
-             {/* Final Questions Section */}
+             {/* 8. Final Questions */}
              <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
                 <div className="bg-primary/5 px-8 py-4 border-b border-primary/10">
                     <h2 className="text-xl font-bold text-primary">Final Questions</h2>
                 </div>
                 <CardContent className="p-8 space-y-6">
                     <div className="space-y-2">
-                        <Label>What do you hope to gain from this internship? *</Label>
+                        <Label>What do you hope to gain from this internship? (Optional)</Label>
                         <Textarea className="min-h-[100px] bg-gray-50 border-gray-200" />
-                    </div>
-
-                    <div className="grid md:grid-cols-2 gap-6">
-                        <div className="space-y-2">
-                            <Label>When are you available to start? *</Label>
-                            <div className="relative">
-                                <Input placeholder="dd/mm/yyyy" className="bg-gray-50 border-gray-200 pr-10" />
-                                <CalendarIcon className="w-5 h-5 absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                            </div>
-                        </div>
-                        <div className="space-y-2">
-                            <Label>Are you currently studying in Australia? *</Label>
-                            <Select>
-                                <SelectTrigger className="bg-gray-50 border-gray-200">
-                                    <SelectValue placeholder="Select" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="yes">Yes</SelectItem>
-                                    <SelectItem value="no">No</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
                     </div>
 
                     <div className="space-y-2">
                         <Label>How did you hear about ATP Intern? *</Label>
-                        <Select>
+                        <Select required>
                             <SelectTrigger className="bg-gray-50 border-gray-200">
                                 <SelectValue placeholder="Select" />
                             </SelectTrigger>
@@ -334,7 +429,7 @@ export default function ApplyInternship() {
                     </div>
 
                     <div className="flex items-center space-x-2 pt-2">
-                        <Checkbox id="terms" />
+                        <Checkbox id="terms" required />
                         <label
                             htmlFor="terms"
                             className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
@@ -345,20 +440,15 @@ export default function ApplyInternship() {
                 </CardContent>
             </Card>
 
-             {/* Next Step Box */}
-            <div className="bg-sky-50 border border-sky-100 rounded-2xl p-8">
-                <h3 className="text-xl font-bold text-sky-900 mb-2">Next Step: Meet with Our Specialist</h3>
-                <p className="text-sky-800 mb-6">
-                    Before submitting your application, please book a quick call with our team for verification and career guidance.
+             {/* Submit Button */}
+            <div className="bg-sky-50 border border-sky-100 rounded-2xl p-8 flex flex-col items-center text-center">
+                <h3 className="text-xl font-bold text-sky-900 mb-2">Ready to Submit?</h3>
+                <p className="text-sky-800 mb-6 max-w-xl">
+                    Our team will review your application and get back to you shortly.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4">
-                    <Button type="button" className="bg-[#4285f4] hover:bg-[#3367d6] text-white px-8 py-6 text-lg rounded-md font-medium">
-                        Book a Meeting
-                    </Button>
-                    <Button type="submit" className="bg-primary hover:bg-primary/90 text-white px-8 py-6 text-lg rounded-md font-medium">
-                        Submit Application
-                    </Button>
-                </div>
+                <Button type="submit" className="bg-primary hover:bg-primary/90 text-white px-12 py-6 text-lg rounded-full font-medium w-full md:w-auto">
+                    Submit Application
+                </Button>
             </div>
         </form>
       </div>
