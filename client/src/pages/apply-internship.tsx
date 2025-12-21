@@ -62,6 +62,7 @@ export default function ApplyInternship() {
   const [location, setLocation] = useLocation();
   const [educations, setEducations] = useState([{ id: 1, school: "", major: "", year: "" }]);
   const [hasExperience, setHasExperience] = useState<"yes" | "no" | null>(null);
+  const [hasCV, setHasCV] = useState<"yes" | "no" | null>(null);
   
   // Multi-select state for positions
   const [openCombobox, setOpenCombobox] = useState(false);
@@ -257,118 +258,141 @@ export default function ApplyInternship() {
                 </CardContent>
             </Card>
 
-            {/* 3. Upload CV */}
-             <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
-                <div className="bg-primary/5 px-8 py-4 border-b border-primary/10">
-                    <h2 className="text-xl font-bold text-primary">Upload Your CV</h2>
-                </div>
-                <CardContent className="p-8">
-                    <div className="space-y-4">
-                        <Label>Please upload your most recent CV or resume for our review *</Label>
-                        <div className="flex items-center gap-4">
-                            <Button type="button" variant="outline" className="bg-gray-50">Choose file</Button>
-                            <span className="text-gray-500 text-sm">No file chosen</span>
-                        </div>
-                        <p className="text-xs text-gray-400 flex items-center gap-1">
-                            <Upload className="w-3 h-3" /> Upload PDF or DOCX file (max 8MB)
-                        </p>
-                    </div>
-                </CardContent>
-            </Card>
-
-            {/* 4. Location */}
+            {/* 3. CV / Background Info */}
             <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
                 <div className="bg-primary/5 px-8 py-4 border-b border-primary/10">
-                    <h2 className="text-xl font-bold text-primary">Location</h2>
-                </div>
-                <CardContent className="p-8">
-                    <div className="grid md:grid-cols-3 gap-6">
-                        <div className="space-y-2">
-                            <Label htmlFor="country">Country *</Label>
-                            <Input id="country" placeholder="e.g. Australia" className="bg-gray-50 border-gray-200" required />
-                        </div>
-                        <div className="space-y-2">
-                            <Label htmlFor="state">State *</Label>
-                            <Input id="state" placeholder="e.g. Victoria" className="bg-gray-50 border-gray-200" required />
-                        </div>
-                         <div className="space-y-2">
-                            <Label htmlFor="city">City (Optional)</Label>
-                            <Input id="city" placeholder="e.g. Melbourne" className="bg-gray-50 border-gray-200" />
-                        </div>
-                    </div>
-                </CardContent>
-            </Card>
-
-            {/* 5. Education */}
-            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
-                <div className="bg-primary/5 px-8 py-4 border-b border-primary/10 flex justify-between items-center">
-                    <h2 className="text-xl font-bold text-primary">Education</h2>
-                </div>
-                <CardContent className="p-8 space-y-6">
-                    {educations.map((edu, index) => (
-                        <div key={edu.id} className="grid md:grid-cols-12 gap-4 items-end pb-6 border-b border-gray-100 last:border-0 last:pb-0">
-                            <div className="md:col-span-4 space-y-2">
-                                <Label>University Name</Label>
-                                <Input placeholder="e.g. Deakin University" className="bg-gray-50 border-gray-200" />
-                            </div>
-                            <div className="md:col-span-4 space-y-2">
-                                <Label>Major/Field of Study</Label>
-                                <Input placeholder="e.g. Computer Science" className="bg-gray-50 border-gray-200" />
-                            </div>
-                            <div className="md:col-span-3 space-y-2">
-                                <Label>Start Year</Label>
-                                <Input placeholder="e.g. 2021" className="bg-gray-50 border-gray-200" />
-                            </div>
-                            <div className="md:col-span-1">
-                                {educations.length > 1 && (
-                                    <Button type="button" variant="ghost" size="icon" onClick={() => removeEducation(edu.id)} className="text-red-500 hover:text-red-700 hover:bg-red-50">
-                                        <Trash2 className="w-5 h-5" />
-                                    </Button>
-                                )}
-                            </div>
-                        </div>
-                    ))}
-                    <Button type="button" variant="outline" onClick={addEducation} className="mt-2 text-primary border-primary/20 hover:bg-primary/5">
-                        <Plus className="w-4 h-4 mr-2" /> Add Education
-                    </Button>
-                </CardContent>
-            </Card>
-
-            {/* 6. Experience */}
-            <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
-                <div className="bg-primary/5 px-8 py-4 border-b border-primary/10 flex justify-between items-center">
-                    <h2 className="text-xl font-bold text-primary">Experience</h2>
+                    <h2 className="text-xl font-bold text-primary">Resume / CV</h2>
                 </div>
                 <CardContent className="p-8 space-y-6">
                     <div className="space-y-4">
-                        <Label className="text-base">Do you have previous work experience?</Label>
+                        <Label className="text-base">Do you have a Resume/CV? *</Label>
                         <RadioGroup 
-                            onValueChange={(val) => setHasExperience(val as "yes" | "no")} 
+                            onValueChange={(val) => setHasCV(val as "yes" | "no")} 
                             className="flex gap-6"
                         >
                             <div className="flex items-center space-x-2">
-                                <RadioGroupItem value="yes" id="exp-yes" />
-                                <Label htmlFor="exp-yes" className="font-normal cursor-pointer">Yes</Label>
+                                <RadioGroupItem value="yes" id="cv-yes" />
+                                <Label htmlFor="cv-yes" className="font-normal cursor-pointer">Yes</Label>
                             </div>
                             <div className="flex items-center space-x-2">
-                                <RadioGroupItem value="no" id="exp-no" />
-                                <Label htmlFor="exp-no" className="font-normal cursor-pointer">No</Label>
+                                <RadioGroupItem value="no" id="cv-no" />
+                                <Label htmlFor="cv-no" className="font-normal cursor-pointer">No</Label>
                             </div>
                         </RadioGroup>
                     </div>
 
-                    {hasExperience === "yes" && (
-                        <div className="animate-in fade-in slide-in-from-top-4 pt-2">
-                             <Label htmlFor="exp-desc" className="mb-2 block">Please shortly describe what you have done</Label>
-                             <Textarea 
-                                id="exp-desc"
-                                placeholder="I worked as a..." 
-                                className="min-h-[100px] bg-gray-50 border-gray-200"
-                             />
+                    {hasCV === "yes" && (
+                         <div className="animate-in fade-in slide-in-from-top-4 space-y-4 pt-2">
+                            <Label>Please upload your most recent CV or resume for our review *</Label>
+                            <div className="flex items-center gap-4">
+                                <Button type="button" variant="outline" className="bg-gray-50">Choose file</Button>
+                                <span className="text-gray-500 text-sm">No file chosen</span>
+                            </div>
+                            <p className="text-xs text-gray-400 flex items-center gap-1">
+                                <Upload className="w-3 h-3" /> Upload PDF or DOCX file (max 8MB)
+                            </p>
                         </div>
                     )}
                 </CardContent>
             </Card>
+
+            {hasCV === "no" && (
+                <div className="space-y-8 animate-in fade-in slide-in-from-top-8">
+                    {/* 4. Location */}
+                    <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+                        <div className="bg-primary/5 px-8 py-4 border-b border-primary/10">
+                            <h2 className="text-xl font-bold text-primary">Location</h2>
+                        </div>
+                        <CardContent className="p-8">
+                            <div className="grid md:grid-cols-3 gap-6">
+                                <div className="space-y-2">
+                                    <Label htmlFor="country">Country *</Label>
+                                    <Input id="country" placeholder="e.g. Australia" className="bg-gray-50 border-gray-200" required />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="state">State *</Label>
+                                    <Input id="state" placeholder="e.g. Victoria" className="bg-gray-50 border-gray-200" required />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="city">City (Optional)</Label>
+                                    <Input id="city" placeholder="e.g. Melbourne" className="bg-gray-50 border-gray-200" />
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+
+                    {/* 5. Education */}
+                    <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+                        <div className="bg-primary/5 px-8 py-4 border-b border-primary/10 flex justify-between items-center">
+                            <h2 className="text-xl font-bold text-primary">Education</h2>
+                        </div>
+                        <CardContent className="p-8 space-y-6">
+                            {educations.map((edu, index) => (
+                                <div key={edu.id} className="grid md:grid-cols-12 gap-4 items-end pb-6 border-b border-gray-100 last:border-0 last:pb-0">
+                                    <div className="md:col-span-4 space-y-2">
+                                        <Label>University Name</Label>
+                                        <Input placeholder="e.g. Deakin University" className="bg-gray-50 border-gray-200" />
+                                    </div>
+                                    <div className="md:col-span-4 space-y-2">
+                                        <Label>Major/Field of Study</Label>
+                                        <Input placeholder="e.g. Computer Science" className="bg-gray-50 border-gray-200" />
+                                    </div>
+                                    <div className="md:col-span-3 space-y-2">
+                                        <Label>Start Year</Label>
+                                        <Input placeholder="e.g. 2021" className="bg-gray-50 border-gray-200" />
+                                    </div>
+                                    <div className="md:col-span-1">
+                                        {educations.length > 1 && (
+                                            <Button type="button" variant="ghost" size="icon" onClick={() => removeEducation(edu.id)} className="text-red-500 hover:text-red-700 hover:bg-red-50">
+                                                <Trash2 className="w-5 h-5" />
+                                            </Button>
+                                        )}
+                                    </div>
+                                </div>
+                            ))}
+                            <Button type="button" variant="outline" onClick={addEducation} className="mt-2 text-primary border-primary/20 hover:bg-primary/5">
+                                <Plus className="w-4 h-4 mr-2" /> Add Education
+                            </Button>
+                        </CardContent>
+                    </Card>
+
+                    {/* 6. Experience */}
+                    <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+                        <div className="bg-primary/5 px-8 py-4 border-b border-primary/10 flex justify-between items-center">
+                            <h2 className="text-xl font-bold text-primary">Experience</h2>
+                        </div>
+                        <CardContent className="p-8 space-y-6">
+                            <div className="space-y-4">
+                                <Label className="text-base">Do you have previous work experience?</Label>
+                                <RadioGroup 
+                                    onValueChange={(val) => setHasExperience(val as "yes" | "no")} 
+                                    className="flex gap-6"
+                                >
+                                    <div className="flex items-center space-x-2">
+                                        <RadioGroupItem value="yes" id="exp-yes" />
+                                        <Label htmlFor="exp-yes" className="font-normal cursor-pointer">Yes</Label>
+                                    </div>
+                                    <div className="flex items-center space-x-2">
+                                        <RadioGroupItem value="no" id="exp-no" />
+                                        <Label htmlFor="exp-no" className="font-normal cursor-pointer">No</Label>
+                                    </div>
+                                </RadioGroup>
+                            </div>
+
+                            {hasExperience === "yes" && (
+                                <div className="animate-in fade-in slide-in-from-top-4 pt-2">
+                                    <Label htmlFor="exp-desc" className="mb-2 block">Please shortly describe what you have done</Label>
+                                    <Textarea 
+                                        id="exp-desc"
+                                        placeholder="I worked as a..." 
+                                        className="min-h-[100px] bg-gray-50 border-gray-200"
+                                    />
+                                </div>
+                            )}
+                        </CardContent>
+                    </Card>
+                </div>
+            )}
 
             {/* 7. Contact */}
             <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
@@ -378,8 +402,11 @@ export default function ApplyInternship() {
                 <CardContent className="p-8">
                     <div className="grid md:grid-cols-2 gap-6 mb-6">
                          <div className="space-y-2">
-                            <Label>WhatsApp (Mandatory) *</Label>
+                            <Label>WhatsApp *</Label>
                             <Input placeholder="+61 ..." className="bg-gray-50 border-gray-200" required />
+                            <p className="text-xs text-gray-500">
+                                WhatsApp is mandatory. If you do not have one, please provide your Facebook profile link below so we can reach you.
+                            </p>
                         </div>
                         <div className="space-y-2">
                             <Label>Social Media (Optional)</Label>
@@ -394,7 +421,7 @@ export default function ApplyInternship() {
                                         ))}
                                     </SelectContent>
                                 </Select>
-                                <Input placeholder="Link to profile" className="flex-1 bg-gray-50 border-gray-200" />
+                                <Input placeholder="Link to profile (Preferably Facebook)" className="flex-1 bg-gray-50 border-gray-200" />
                             </div>
                         </div>
                     </div>
