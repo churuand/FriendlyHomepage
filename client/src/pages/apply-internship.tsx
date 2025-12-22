@@ -301,7 +301,7 @@ export default function ApplyInternship() {
                     {/* 4. Location */}
                     <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
                         <div className="bg-primary/5 px-8 py-4 border-b border-primary/10">
-                            <h2 className="text-xl font-bold text-primary">Location</h2>
+                            <h2 className="text-xl font-bold text-primary">Current Location</h2>
                         </div>
                         <CardContent className="p-8">
                             <div className="grid md:grid-cols-3 gap-6">
@@ -455,15 +455,6 @@ export default function ApplyInternship() {
                         </Select>
                     </div>
 
-                    <div className="flex items-center space-x-2 pt-2">
-                        <Checkbox id="terms" required />
-                        <label
-                            htmlFor="terms"
-                            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                        >
-                            I agree to ATP's data policy *
-                        </label>
-                    </div>
                 </CardContent>
             </Card>
 
